@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nigeria Will Be OK — 2027 Election Countdown</title>
+  <link rel="icon" type="image/png" href="./assets/ok-logo.png" />
+
+  <!-- Monument Extended (Numbers) + Clean UI Font -->
+  <link href="https://fonts.cdnfonts.com/css/monument-extended" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+          },
+          colors: {
+            ndcBlue: "#001B87",
+            ndcIndigo: "#393E96",
+            ndcRed: "#E31B23",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Bold Monument Extended for crisp, commanding countdown numbers */
+    .font-monument {
+      font-family: "Monument Extended", "Syne", sans-serif;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Soft ambient background glow for light and dark modes */
+    .ambient-glow {
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(0, 27, 135, 0.08) 0%,
+        rgba(248, 249, 252, 0) 68%
+      );
+    }
+    .dark .ambient-glow {
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(57, 62, 150, 0.34) 0%,
+        rgba(6, 9, 22, 0) 68%
+      );
+    }
+  </style>
+</head>
+
+<body
+  class="h-[100dvh] w-screen overflow-hidden select-none bg-[#F8F9FC] text-[#0B132B] dark:bg-[#060916] dark:text-white transition-colors duration-300 relative flex flex-col justify-between"
+>
+  <!-- Subtle Ambient Glow -->
+  <div class="ambient-glow pointer-events-none fixed inset-0 z-0"></div>
+
+  <!-- =========================================================
+       ZONE 1: MINIMAL TOP BAR
+  ========================================================== -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-6 sm:pt-8 flex items-center justify-between">
+    <!-- Left: NDC Emblem + Slogan -->
+    <div class="flex items-center gap-3">
+        <img
+        src="./assets/ndc-logo.png"
+        alt="NDC Logo"
+        class="h-14 sm:h-16 w-auto object-contain rounded-lg shadow-sm"
+      />
+      <div class="leading-tight">
+        <p class="text-[11px] sm:text-xs font-extrabold tracking-[0.22em] uppercase text-ndcBlue dark:text-white">
+          Nigeria Will Be <span class="text-ndcRed">OK</span>
+        </p>
+        <p class="text-[10px] font-semibold tracking-[0.16em] uppercase text-slate-500 dark:text-slate-400">
+          NDC • 2027
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Light / Dark Mode Toggle -->
+    <button
+      id="theme-toggle"
+      type="button"
+      aria-label="Toggle Light and Dark Mode"
+      class="h-10 w-10 rounded-full flex items-center justify-center border border-slate-200/80 dark:border-white/15 bg-white/80 dark:bg-white/5 backdrop-blur-md text-ndcBlue dark:text-amber-300 hover:scale-105 active:scale-95 transition-all shadow-sm"
+    >
+      <!-- Sun Icon (shown in Dark Mode) -->
+      <svg class="hidden dark:block w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+      </svg>
+      <!-- Moon Icon (shown in Light Mode) -->
+      <svg class="block dark:hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- =========================================================
+       ZONE 2: DEAD-CENTER COUNTDOWN TIMER
+  ========================================================== -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 text-center max-w-6xl mx-auto w-full">
+
+    <!-- Live Eyebrow Label -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ndcBlue/5 dark:bg-white/5 border border-ndcBlue/10 dark:border-white/10 mb-6 sm:mb-8">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ndcRed opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-ndcRed"></span>
+      </span>
+      <span class="text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase text-ndcBlue dark:text-slate-200">
+        Presidential Election • Jan 16, 2027
+      </span>
+    </div>
+
+    <!-- BOLD MONUMENT EXTENDED COUNTDOWN TIMER -->
+    <div class="flex items-start justify-center gap-1.5 sm:gap-4 md:gap-6 font-monument leading-none">
+      <!-- Days -->
+      <div class="flex flex-col items-center">
+        <span
+          id="days"
+          class="min-w-[2.2ch] text-[clamp(1.6rem,6.4vw,5.4rem)] tracking-[0.02em] text-ndcBlue dark:text-white"
+        >
+          00
+        </span>
+        <span class="mt-2.5 sm:mt-3.5 text-[9px] sm:text-xs font-sans font-bold tracking-[0.24em] uppercase text-slate-400 dark:text-slate-500">
+          Days
+        </span>
+      </div>
+
+      <span class="text-[clamp(1.35rem,5.2vw,4.4rem)] text-ndcRed -mt-0.5">:</span>
+
+      <!-- Hours -->
+      <div class="flex flex-col items-center">
+        <span
+          id="hours"
+          class="min-w-[2.2ch] text-[clamp(1.6rem,6.4vw,5.4rem)] tracking-[0.02em] text-ndcBlue dark:text-white"
+        >
+          00
+        </span>
+        <span class="mt-2.5 sm:mt-3.5 text-[9px] sm:text-xs font-sans font-bold tracking-[0.24em] uppercase text-slate-400 dark:text-slate-500">
+          Hours
+        </span>
+      </div>
+
+      <span class="text-[clamp(1.35rem,5.2vw,4.4rem)] text-ndcRed -mt-0.5">:</span>
+
+      <!-- Minutes -->
+      <div class="flex flex-col items-center">
+        <span
+          id="minutes"
+          class="min-w-[2.2ch] text-[clamp(1.6rem,6.4vw,5.4rem)] tracking-[0.02em] text-ndcBlue dark:text-white"
+        >
+          00
+        </span>
+        <span class="mt-2.5 sm:mt-3.5 text-[9px] sm:text-xs font-sans font-bold tracking-[0.24em] uppercase text-slate-400 dark:text-slate-500">
+          Mins
+        </span>
+      </div>
+
+      <span class="text-[clamp(1.35rem,5.2vw,4.4rem)] text-ndcRed -mt-0.5">:</span>
+
+      <!-- Seconds -->
+      <div class="flex flex-col items-center">
+        <span
+          id="seconds"
+          class="min-w-[2.2ch] text-[clamp(1.6rem,6.4vw,5.4rem)] tracking-[0.02em] text-ndcBlue dark:text-white"
+        >
+          00
+        </span>
+        <span class="mt-2.5 sm:mt-3.5 text-[9px] sm:text-xs font-sans font-bold tracking-[0.24em] uppercase text-slate-400 dark:text-slate-500">
+          Secs
+        </span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       ZONE 3: LIFTED FLOATING BOTTOM DOCK (3 ACTIONS)
+  ========================================================== -->
+  <footer class="relative z-10 w-full px-3 sm:px-6 pb-12 sm:pb-16 flex justify-center">
+    <nav
+      aria-label="Quick Actions"
+      class="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-full bg-white/85 dark:bg-white/5 backdrop-blur-xl border border-slate-200/90 dark:border-white/15 shadow-lg shadow-slate-900/5 dark:shadow-black/40 max-w-full"
+    >
+      <!-- 1. Share to WhatsApp -->
+      <button
+        id="btn-whatsapp"
+        type="button"
+        class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all whitespace-nowrap"
+      >
+        <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375a9.93 9.93 0 004.766 1.219c5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.109c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1.016-.328-1.75-.641-3.078-1.328-5.078-4.438-5.234-4.641-.156-.203-1.25-1.656-1.25-3.172 0-1.516.797-2.25 1.078-2.563.281-.313.609-.391.813-.391.203 0 .406.016.594.016.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.031.547-.094.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.672 2.094 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+        </svg>
+        <span class="sm:hidden">WhatsApp</span>
+        <span class="hidden sm:inline">Share to WhatsApp</span>
+      </button>
+
+      <!-- 2. Add to Calendar -->
+      <button
+        id="btn-calendar"
+        type="button"
+        class="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:scale-95 transition-all whitespace-nowrap"
+      >
+        <svg class="w-4 h-4 text-ndcBlue dark:text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+        </svg>
+        <span class="sm:hidden">Calendar</span>
+        <span class="hidden sm:inline">Add to Calendar</span>
+      </button>
+
+      <!-- 3. Download Smart Ballot App -->
+      <button
+        id="btn-smartballot"
+        type="button"
+        class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-ndcBlue hover:bg-ndcRed active:scale-95 transition-all shadow-md shadow-ndcBlue/25 whitespace-nowrap"
+      >
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+        </svg>
+        <span class="sm:hidden">SmartBallot</span>
+        <span class="hidden sm:inline">Download Smart Ballot App</span>
+      </button>
+    </nav>
+  </footer>
+
+  <!-- Live Logic -->
+  <script src="./script.js" defer></script>
+</body>
+</html>
