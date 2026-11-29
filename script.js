@@ -58,32 +58,24 @@ document.getElementById("btn-whatsapp").addEventListener("click", () => {
 });
 
 // =========================================================
-// 5. BOTTOM DOCK: ADD TO CALENDAR (.ics Download)
+// 5. BOTTOM DOCK: ADD TO GOOGLE CALENDAR
 // =========================================================
 document.getElementById("btn-calendar").addEventListener("click", () => {
-  const icsLines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Nigeria Will Be OK//2027 Countdown//EN",
-    "BEGIN:VEVENT",
-    "DTSTART:20270116T070000Z", // 8:00 AM WAT
-    "DTEND:20270116T133000Z",   // 2:30 PM WAT
-    "SUMMARY:Nigeria Presidential Election Day — Vote NDC",
-    "DESCRIPTION:Nigeria Will Be OK. Remember your valid PVC for BVAS accreditation.",
-    "LOCATION:Your Assigned Polling Unit, Nigeria",
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
+  const title = encodeURIComponent("Nigeria Presidential Election Day — Vote NDC");
+  const details = encodeURIComponent(
+    "Nigeria Will Be OK. Remember your valid PVC for BVAS accreditation."
+  );
+  const location = encodeURIComponent("Your Assigned Polling Unit, Nigeria");
 
-  const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "Nigeria-Election-Day-2027.ics";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  const googleCalendarUrl =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    `&text=${title}` +
+    "&dates=20270116T080000/20270116T143000" +
+    "&ctz=Africa/Lagos" +
+    `&details=${details}` +
+    `&location=${location}`;
+
+  window.open(googleCalendarUrl, "_blank");
 });
 
 // =========================================================
